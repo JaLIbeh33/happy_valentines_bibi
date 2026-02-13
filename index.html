@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Valentine's Day ♡</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: #fefdfb;
+            color: #5a4a42;
+            line-height: 1.8;
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        /* Floating petals animation */
+        .petals-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .petal {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background: radial-gradient(ellipse at center, rgba(255, 166, 201, 0.6) 0%, rgba(255, 192, 203, 0.3) 100%);
+            border-radius: 50% 0 50% 0;
+            opacity: 0;
+            animation: petal-fall 12s infinite ease-in;
+        }
+
+        @keyframes petal-fall {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Scattered decorative images - absolutely positioned */
+        .decoration {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.7;
+        }
+
+        /* Top flowers */
+        .decoration.flower-top-left {
+            top: 50px;
+            left: 30px;
+            width: 120px;
+            transform: rotate(-15deg);
+        }
+
+        .decoration.flower-top-right {
+            top: 80px;
+            right: 50px;
+            width: 100px;
+            transform: rotate(25deg);
+        }
+
+        /* Middle decorations */
+        .decoration.butterfly-mid {
+            top: 35%;
+            left: 15px;
+            width: 80px;
+            transform: rotate(10deg);
+        }
+
+        .decoration.camera-mid {
+            top: 40%;
+            right: 20px;
+            width: 90px;
+            transform: rotate(-8deg);
+        }
+
+        .decoration.cat-mid-left {
+            top: 50%;
+            left: 40px;
+            width: 110px;
+            transform: rotate(5deg);
+        }
+
+        /* Bottom decorations */
+        .decoration.lily-bottom-left {
+            bottom: 150px;
+            left: 25px;
+            width: 100px;
+            transform: rotate(-20deg);
+        }
+
+        .decoration.flower-bottom-right {
+            bottom: 100px;
+            right: 40px;
+            width: 110px;
+            transform: rotate(15deg);
+        }
+
+        .decoration.cat-bottom-mid {
+            bottom: 200px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-5deg);
+            width: 95px;
+        }
+
+        /* Additional scattered items */
+        .decoration.cat-scattered {
+            top: 65%;
+            right: 60px;
+            width: 85px;
+            transform: rotate(12deg);
+        }
+
+        /* Header Section */
+        header {
+            position: relative;
+            text-align: center;
+            padding: 100px 20px 70px;
+            z-index: 2;
+        }
+
+        h1 {
+            font-size: 3.8em;
+            color: #FFA6C9;
+            margin-bottom: 15px;
+            font-weight: 300;
+            letter-spacing: 3px;
+            animation: fadeInDown 1.5s ease-out;
+            text-shadow: 2px 2px 4px rgba(255, 166, 201, 0.1);
+        }
+
+        .subtitle {
+            font-size: 1.3em;
+            color: #b39a8f;
+            font-style: italic;
+            animation: fadeInUp 1.5s ease-out;
+        }
+
+        .divider {
+            text-align: center;
+            margin: 30px 0;
+            font-size: 2em;
+            color: #FFA6C9;
+            opacity: 0.6;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .letter-section {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 60px;
+            border-radius: 25px;
+            box-shadow: 0 10px 40px rgba(255, 166, 201, 0.15);
+            margin-bottom: 80px;
+            border: 2px solid rgba(255, 166, 201, 0.2);
+            animation: fadeIn 2s ease-out;
+            position: relative;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .letter-content {
+            font-size: 1.15em;
+            line-height: 2.2;
+            text-align: justify;
+            color: #5a4a42;
+            position: relative;
+            z-index: 1;
+        }
+
+        .letter-content p {
+            margin-bottom: 25px;
+        }
+
+        /* Photo Gallery Section */
+        .gallery-title {
+            text-align: center;
+            font-size: 2.8em;
+            color: #FFA6C9;
+            margin-bottom: 50px;
+            font-weight: 300;
+            letter-spacing: 2px;
+            position: relative;
+        }
+
+        .gallery-title::after {
+            content: '✿ ✿ ✿';
+            display: block;
+            margin-top: 15px;
+            font-size: 0.4em;
+            opacity: 0.5;
+        }
+
+        .photo-collage {
+            position: relative;
+            min-height: 600px;
+            margin-bottom: 80px;
+            animation: fadeIn 2.5s ease-out;
+            padding: 20px 0;
+        }
+
+        .upload-zone {
+            border: 2px dashed rgba(255, 166, 201, 0.4);
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: rgba(255, 166, 201, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .upload-zone:hover {
+            border-color: #FFA6C9;
+            background: rgba(255, 166, 201, 0.1);
+        }
+
+        .upload-zone::before {
+            content: '＋';
+            font-size: 4rem;
+            color: #FFA6C9;
+            opacity: 0.3;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            transition: all 0.3s ease;
+        }
+
+        .upload-zone:hover::before {
+            opacity: 0.5;
+            transform: translate(-50%, -50%) rotate(90deg);
+        }
+
+        .upload-text {
+            font-size: 1.2em;
+            margin-bottom: 0.5rem;
+            color: #FFA6C9;
+        }
+
+        .upload-subtext {
+            font-size: 0.9em;
+            color: #b39a8f;
+            font-style: italic;
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        .photo-item {
+            position: absolute;
+            cursor: move;
+            transition: transform 0.1s ease;
+            box-shadow: 0 8px 30px rgba(255, 166, 201, 0.25);
+        }
+
+        .photo-item:hover {
+            z-index: 100 !important;
+        }
+
+        .photo-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .photo-frame {
+            position: relative;
+            background: white;
+            padding: 12px;
+            border-radius: 3px;
+            border: 3px solid rgba(255, 166, 201, 0.3);
+            box-shadow: 0 4px 20px rgba(255, 166, 201, 0.2);
+        }
+
+        .photo-tape {
+            position: absolute;
+            background: rgba(255, 166, 201, 0.4);
+            height: 30px;
+            width: 60px;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0.7;
+            border-radius: 2px;
+        }
+
+        .remove-btn {
+            position: absolute;
+            top: -15px;
+            right: -15px;
+            width: 32px;
+            height: 32px;
+            background: #FFA6C9;
+            border: 2px solid white;
+            border-radius: 50%;
+            color: white;
+            font-size: 1.25rem;
+            line-height: 1;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            z-index: 10;
+        }
+
+        .photo-item:hover .remove-btn {
+            display: flex;
+        }
+
+        .remove-btn:hover {
+            background: white;
+            color: #FFA6C9;
+            transform: rotate(90deg);
+        }
+
+        @keyframes photoAppear {
+            from {
+                opacity: 0;
+                transform: scale(0.8) rotate(0deg);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) rotate(var(--rotation));
+            }
+        }
+
+        /* Controls */
+        .controls {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 166, 201, 0.2);
+        }
+
+        .btn {
+            font-family: 'Georgia', serif;
+            background: transparent;
+            color: #FFA6C9;
+            border: 2px solid #FFA6C9;
+            padding: 0.875rem 2rem;
+            margin: 0 0.5rem;
+            cursor: pointer;
+            font-size: 0.9rem;
+            letter-spacing: 0.05em;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            border-radius: 25px;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: #FFA6C9;
+            transition: left 0.3s ease;
+            z-index: -1;
+        }
+
+        .btn:hover::before {
+            left: 0;
+        }
+
+        .btn:hover {
+            color: white;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 50px 20px;
+            color: #b39a8f;
+            font-style: italic;
+            position: relative;
+            z-index: 2;
+        }
+
+        .heart-symbol {
+            color: #FFA6C9;
+            font-size: 1.8em;
+            display: inline-block;
+            animation: heartbeat 1.8s infinite;
+            margin: 0 8px;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+            25% {
+                transform: scale(1.15);
+            }
+            50% {
+                transform: scale(1);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 968px) {
+            h1 {
+                font-size: 2.8em;
+            }
+
+            .letter-section {
+                padding: 40px 30px;
+            }
+
+            .decoration {
+                opacity: 0.4;
+                width: 60px !important;
+            }
+
+            .photo-collage {
+                min-height: 400px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2em;
+                letter-spacing: 1px;
+            }
+
+            .subtitle {
+                font-size: 1.1em;
+            }
+
+            .letter-section {
+                padding: 35px 25px;
+            }
+
+            .letter-content {
+                font-size: 1em;
+                line-height: 1.9;
+            }
+
+            .gallery-title {
+                font-size: 2em;
+            }
+
+            .controls {
+                margin-top: 2rem;
+            }
+
+            .btn {
+                margin: 0.5rem;
+                padding: 0.75rem 1.5rem;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="petals-container" id="petalsContainer"></div>
+
+    <img src="flower2.png" class="decoration flower-top-left" alt="">
+    <img src="lily1.png" class="decoration flower-top-right" alt="">
+    <img src="butterfly.png" class="decoration butterfly-mid" alt="">
+    <img src="camera.png" class="decoration camera-mid" alt="">
+    <img src="cat1.png" class="decoration cat-mid-left" alt="">
+    <img src="lily2.png" class="decoration lily-bottom-left" alt="">
+    <img src="flower1.png" class="decoration flower-bottom-right" alt="">
+    <img src="cat2.png" class="decoration cat-bottom-mid" alt="">
+    <img src="cat3.png" class="decoration cat-scattered" alt="">
+
+    <header>
+        <h1>Happy Valentine's Day</h1>
+        <p class="subtitle">Para sa akong hot-headed baddie💗</p>
+    </header>
+
+    <div class="divider">✿</div>
+
+    <div class="container">
+        <div class="letter-section">
+            <div class="letter-content" id="letterContent">
+                <p>Hi Bi, Happy Valentines! I want to start with how grateful I am for you and sa tanan efforts na imong ginabuhat not just for me, but also for yourself. I'm super proud and amazed na maskin challenging ang atong sched ron kay you give your best to make time and to show up for your work, friends, and sakoa. I'm really amazed sa imoa bi and I want to let you know that I'm happy that you are giving yourself the time you need and want.</p>
+                
+                <p>I'm sorry bi na there are a lot of times nga wala nako gina lugar akong sassy attitude and annoying jokes. You're a understanding person, but I sometimes forget/get carried away sakoa misbehavior. Thank you so much for your patience, consideration, and empathy sakoa. You're trying to be there and I don't give the recognition that you deserve and I'm sorry for that.</p>
+                
+                <p>So I made this letter to show or at least give you an idea that you mean something to me and that everything that you do, whether noticed or unnoticed, are not in vain. You're an amazing lady bi and I hope that you'll never forget that. Thank you for being my partner in kalokohan and for going along sakong mga jokes. TY for being a safe place for your friends, and for me.</p>
+                
+                <p>I will always appreciate you bi and I hope that you'll continue to be a kind and wonderful person. Sorry nga wala koy flowers hehe and don't worry abt earlier. Wala ko na hurt or nasuko. I understand that we all have bad days bi so ayaw kabalaka. Ik the feeling and you know that.</p>
+                
+                <p>Take care always and get enough sleep. Love you boss AHAHAHA lagi bayot ug jejemon kaayo ning letter pero bala na.💗💗💗</p>
+            </div>
+        </div>
+
+        <h2 class="gallery-title">Our Memories Together</h2>
+        <div class="photo-collage" id="collageContainer">
+            <div class="upload-zone" id="uploadZone">
+                <p class="upload-text">Click to add photos</p>
+                <p class="upload-subtext">Drag to arrange your memories</p>
+                <input type="file" id="fileInput" accept="image/*" multiple>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button class="btn" id="addMoreBtn">+ Add More Photos</button>
+            <button class="btn" id="shuffleBtn">Shuffle Photos</button>
+            <button class="btn" id="clearBtn">Clear All</button>
+        </div>
+    </div>
+
+    <script>
+        function createPetal() {
+            const petal = document.createElement('div');
+            petal.classList.add('petal');
+            petal.style.left = Math.random() * 100 + '%';
+            petal.style.animationDelay = Math.random() * 5 + 's';
+            petal.style.animationDuration = (Math.random() * 4 + 10) + 's';
+            
+            const rotation = Math.random() * 360;
+            petal.style.transform = `rotate(${rotation}deg)`;
+            
+            document.getElementById('petalsContainer').appendChild(petal);
+
+            setTimeout(() => {
+                petal.remove();
+            }, 15000);
+        }
+
+        setInterval(createPetal, 1200);
+
+        for (let i = 0; i < 8; i++) {
+            setTimeout(createPetal, i * 400);
+        }
+
+        const collageContainer = document.getElementById('collageContainer');
+        const uploadZone = document.getElementById('uploadZone');
+        const fileInput = document.getElementById('fileInput');
+        const addMoreBtn = document.getElementById('addMoreBtn');
+        const shuffleBtn = document.getElementById('shuffleBtn');
+        const clearBtn = document.getElementById('clearBtn');
+
+        let photos = [];
+        let draggedElement = null;
+        let offsetX = 0;
+        let offsetY = 0;
+
+        uploadZone.addEventListener('click', () => fileInput.click());
+        addMoreBtn.addEventListener('click', () => fileInput.click());
+
+        fileInput.addEventListener('change', (e) => {
+            const files = Array.from(e.target.files);
+            files.forEach(file => {
+                if (file.type.startsWith('image/')) {
+                    addPhoto(file);
+                }
+            });
+            fileInput.value = '';
+        });
+
+        function addPhoto(file) {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const photoItem = createPhotoElement(e.target.result);
+                collageContainer.appendChild(photoItem);
+                photos.push(photoItem);
+                
+                if (photos.length > 0) {
+                    uploadZone.style.display = 'none';
+                }
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function createPhotoElement(src) {
+            const photoItem = document.createElement('div');
+            photoItem.className = 'photo-item';
+            
+            const size = Math.random() * 100 + 200;
+            const rotation = (Math.random() - 0.5) * 15; 
+            
+            photoItem.style.width = `${size}px`;
+            photoItem.style.height = `${size}px`;
+            photoItem.style.setProperty('--rotation', `${rotation}deg`);
+            
+            const containerRect = collageContainer.getBoundingClientRect();
+            const maxX = containerRect.width - size - 50;
+            const maxY = containerRect.height - size - 50;
+            const x = Math.random() * Math.max(0, maxX) + 25;
+            const y = Math.random() * Math.max(0, maxY) + 25;
+            
+            photoItem.style.left = `${x}px`;
+            photoItem.style.top = `${y}px`;
+            photoItem.style.transform = `rotate(${rotation}deg)`;
+            photoItem.style.zIndex = photos.length;
+            photoItem.style.animation = 'photoAppear 0.5s ease-out';
+
+            photoItem.innerHTML = `
+                <div class="photo-frame">
+                    <div class="photo-tape"></div>
+                    <img src="${src}" alt="Memory photo">
+                    <div class="remove-btn">×</div>
+                </div>
+            `;
+
+            photoItem.addEventListener('mousedown', startDrag);
+            photoItem.querySelector('.remove-btn').addEventListener('click', (e) => {
+                e.stopPropagation();
+                removePhoto(photoItem);
+            });
+
+            return photoItem;
+        }
+
+        function startDrag(e) {
+            if (e.target.classList.contains('remove-btn')) return;
+            
+            draggedElement = this;
+            const rect = draggedElement.getBoundingClientRect();
+            offsetX = e.clientX - rect.left;
+            offsetY = e.clientY - rect.top;
+            
+            draggedElement.style.zIndex = ++photos.length;
+            
+            document.addEventListener('mousemove', drag);
+            document.addEventListener('mouseup', stopDrag);
+            
+            draggedElement.style.cursor = 'grabbing';
+        }
+
+        function drag(e) {
+            if (!draggedElement) return;
+            
+            const containerRect = collageContainer.getBoundingClientRect();
+            let x = e.clientX - containerRect.left - offsetX;
+            let y = e.clientY - containerRect.top - offsetY;
+            
+            const photoRect = draggedElement.getBoundingClientRect();
+            x = Math.max(0, Math.min(x, containerRect.width - photoRect.width));
+            y = Math.max(0, Math.min(y, containerRect.height - photoRect.height));
+            
+            draggedElement.style.left = `${x}px`;
+            draggedElement.style.top = `${y}px`;
+        }
+
+        function stopDrag() {
+            if (draggedElement) {
+                draggedElement.style.cursor = 'move';
+            }
+            draggedElement = null;
+            document.removeEventListener('mousemove', drag);
+            document.removeEventListener('mouseup', stopDrag);
+        }
+
+        function removePhoto(photoItem) {
+            photoItem.style.animation = 'photoAppear 0.3s ease-in reverse';
+            setTimeout(() => {
+                photoItem.remove();
+                photos = photos.filter(p => p !== photoItem);
+                if (photos.length === 0) {
+                    uploadZone.style.display = 'block';
+                }
+            }, 300);
+        }
+
+        shuffleBtn.addEventListener('click', () => {
+            const containerRect = collageContainer.getBoundingClientRect();
+            photos.forEach(photo => {
+                const photoRect = photo.getBoundingClientRect();
+                const maxX = containerRect.width - photoRect.width - 50;
+                const maxY = containerRect.height - photoRect.height - 50;
+                const x = Math.random() * Math.max(0, maxX) + 25;
+                const y = Math.random() * Math.max(0, maxY) + 25;
+                const rotation = (Math.random() - 0.5) * 15;
+                
+                photo.style.transition = 'all 0.5s ease';
+                photo.style.left = `${x}px`;
+                photo.style.top = `${y}px`;
+                photo.style.transform = `rotate(${rotation}deg)`;
+                
+                setTimeout(() => {
+                    photo.style.transition = 'transform 0.1s ease';
+                }, 500);
+            });
+        });
+
+        clearBtn.addEventListener('click', () => {
+            if (photos.length === 0) return;
+            if (confirm('Clear all photos?')) {
+                photos.forEach(photo => photo.remove());
+                photos = [];
+                uploadZone.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>
